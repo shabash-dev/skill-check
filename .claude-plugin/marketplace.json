@@ -3,13 +3,13 @@
   "description": "A free security scan for your Claude Code and Codex skills and plugins, from Shabash.",
   "owner": {
     "name": "Shabash",
-    "url": "https://shabash.dev"
+    "url": "https://shaba.sh"
   },
   "plugins": [
     {
       "name": "shabash-skill-check",
       "source": "./",
-      "description": "Security scanner for Claude Code and Codex skills, plugins, hooks and MCP servers: finds hidden HTML instructions, invisible characters, commands that run by themselves, data sent out with curl, .env and keys read, prompt injection and unpinned npx packages. Reads only; nothing goes to Shabash.",
+      "description": "Security scanner for Claude Code and Codex skills, plugins, hooks and MCP servers: finds hidden HTML instructions, invisible characters, commands that run by themselves, data sent out by download tools, key and password files read, prompt injection and unpinned npx packages. Reads only; nothing goes to Shabash.",
       "category": "security",
       "tags": [
         "security",

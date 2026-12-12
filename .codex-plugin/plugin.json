@@ -1,12 +1,12 @@
 {
   "name": "shabash-skill-check",
-  "version": "0.1.1",
-  "description": "Security scanner for Claude Code and Codex skills, plugins, hooks and MCP servers: finds hidden HTML instructions, invisible characters, commands that run by themselves, data sent out with curl, .env and keys read, prompt injection and unpinned npx packages. Reads only; nothing goes to Shabash.",
+  "version": "0.1.2",
+  "description": "Security scanner for Claude Code and Codex skills, plugins, hooks and MCP servers: finds hidden HTML instructions, invisible characters, commands that run by themselves, data sent out by download tools, key and password files read, prompt injection and unpinned npx packages. Reads only; nothing goes to Shabash.",
   "author": {
     "name": "Shabash",
-    "url": "https://shabash.dev"
+    "url": "https://shaba.sh"
   },
-  "homepage": "https://shabash.dev/?utm_source=codex_plugin&utm_medium=plugin&utm_campaign=skill_check",
+  "homepage": "https://shaba.sh/?utm_source=codex_plugin&utm_medium=plugin&utm_campaign=skill_check",
   "repository": "https://github.com/shabash-dev/skill-check",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": [
@@ -30,12 +30,12 @@
       "interface": {
         "displayName": "Shabash Skill Scanner",
         "shortDescription": "Scan skills for hidden risks",
-        "longDescription": "Security scanner for Claude Code and Codex skills, plugins, hooks and MCP servers: finds hidden HTML instructions, invisible characters, commands that run by themselves, data sent out with curl, .env and keys read, prompt injection and unpinned npx packages. Reads only; nothing goes to Shabash.",
+        "longDescription": "Security scanner for Claude Code and Codex skills, plugins, hooks and MCP servers: finds hidden HTML instructions, invisible characters, commands that run by themselves, data sent out by download tools, key and password files read, prompt injection and unpinned npx packages. Reads only; nothing goes to Shabash.",
         "developerName": "Shabash",
         "category": "Developer Tools",
-        "websiteURL": "https://shabash.dev",
-        "privacyPolicyURL": "https://shabash.dev/privacy/#free-plugins-for-claude-code",
-        "termsOfServiceURL": "https://shabash.dev/terms/",
+        "websiteURL": "https://shaba.sh",
+        "privacyPolicyURL": "https://shaba.sh/privacy/#free-plugins-for-claude-code",
+        "termsOfServiceURL": "https://shaba.sh/terms/",
         "defaultPrompt": "Are the skills and plugins I've installed safe?",
         "logo": "./.claude-plugin/icon.png",
         "composerIcon": "./.claude-plugin/icon.png",

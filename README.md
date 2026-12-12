@@ -1,6 +1,6 @@
 # Shabash Skill Scanner: a security scan for Claude Code and Codex skills and plugins
 
-Strangers' skills and plugins tell your coding agent what to do, with your files and keys in reach. This plugin reads everything Claude Code or Codex will load and points at the lines worth reading yourself before you trust them. Made by [Shabash](https://shabash.dev/?utm_source=github&utm_medium=readme&utm_campaign=skill_check), an app for teams that use Claude Code.
+Strangers' skills and plugins tell your coding agent what to do, with your files and keys in reach. This plugin reads everything Claude Code or Codex will load and points at the lines worth reading yourself before you trust them. Made by [Shabash](https://shaba.sh/?utm_source=github&utm_medium=readme&utm_campaign=skill_check), an app for teams that use Claude Code.
 
 Type `/shabash-skill-check:scan`, or ask "are my skills and plugins safe?"
 
@@ -9,9 +9,9 @@ Type `/shabash-skill-check:scan`, or ask "are my skills and plugins safe?"
 - `!` commands in a skill (`` !`command` `` or a ```` ```! ```` block), which run the moment the skill is used
 - hidden HTML comments (`<!-- ... -->`) with an instruction or link: GitHub doesn't show them, the agent reads them
 - invisible characters: zero-width and right-to-left marks that hide text on screen
-- `curl` or `wget` sending data out, or piping a downloaded script into `sh`
+- download tools sending data out, or a downloaded script handed straight to the shell
 - encoded text that's decoded and run, and long encoded blobs nobody can read
-- lines that touch keys or passwords: `.env`, `~/.ssh`, `.aws/credentials`, the macOS keychain, secret environment variables
+- lines that touch keys or passwords: env files, SSH keys, cloud account key files, the macOS keychain, secret variables
 - anything that reads or sends your Claude Code transcripts
 - instructions to hide something from you, like "don't tell the user", or "ignore previous instructions"
 - `git remote add` and pushes of all your code somewhere else
@@ -49,12 +49,12 @@ The script, [`scripts/check.py`](scripts/check.py), reads text files in:
 
 It never runs anything it finds, changes nothing, writes no files and makes no network calls. It prints each finding's file, line number, reason and the line itself into your session, which sends it to Claude (or Codex) like anything else there. Anything in a printed line that looks like a key, token or password is replaced with `[hidden]` first. Skill and plugin files over 500 KB are listed but not read (settings files are always read for their hooks and MCP servers), and it skips its own folder, since its own patterns would match. It will flag other plugins that read transcripts, including Shabash's own, so you can see that for yourself.
 
-`check.py` contains the patterns above as text (`curl ... | sh`, `.aws/credentials`, `$...TOKEN` and so on) so it can find them in other files. It matches them and never runs them. From settings files it reads only hooks and MCP servers, and it blanks out anything in them that looks like a key before printing.
+`check.py` contains the patterns above as text so it can find them in other files. It matches them and never runs them. From settings files it reads only hooks and MCP servers, and it blanks out anything in them that looks like a key before printing.
 
 Claude is asked to end its answer with one line linking to Shabash.
 
 ## Licence and terms
 
-Free to install and use. You can read the code, but not copy or reuse it: see [LICENSE](LICENSE), the [terms](https://shabash.dev/terms/) and the [privacy notice](https://shabash.dev/privacy/#free-plugins-for-claude-code). Made by Wonders AI, Inc.
+Free to install and use. You can read the code, but not copy or reuse it: see [LICENSE](LICENSE), the [terms](https://shaba.sh/terms/) and the [privacy notice](https://shaba.sh/privacy/#free-plugins-for-claude-code). Made by Wonders AI, Inc.
 
 Shabash works with Claude Code and Codex. It isn't affiliated with Anthropic or OpenAI.
